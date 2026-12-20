@@ -9,12 +9,6 @@ safepass start
 
 `safepass start` tarayıcını giriş sayfasında kendisi açar; orada hesabını oluştur. SafePass ana şifreni yalnızca bu komutun açtığı pencerede ister, yer iminden açılan bir sayfa şifre istiyorsa o sayfa SafePass değildir. Python 3.10 veya üstü gerekir.
 
-> ℹ️ **2.x henüz PyPI'da değil.** `pip install safepass-cli` şu an 1.2.4 sürümünü kurar. Bu sayfada anlatılan sürümü denemek için GitHub'dan kur:
->
-> ```bash
-> pip install git+https://github.com/Barancll/safepass-cli.git
-> ```
-
 > ⚠️ **Kurtarma anahtarını sakla.** Kayıtta bir kez gösterilir. Ana şifreni unutursan yalnızca bu anahtarla yeni şifre belirleyebilirsin; ikisini birden kaybedersen verilerine kimse ulaşamaz.
 
 ## Neler yapabilir?
