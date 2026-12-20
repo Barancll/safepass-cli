@@ -59,7 +59,9 @@ def init_database(quiet=False):
     
     if not quiet:
         print("🔧 Setting up the SafePass database...")
-    call_command('migrate', '--run-syncdb', verbosity=0)
+    # 1.0.x had no migrations: it built its tables with syncdb and recorded nothing, so the
+    # initial migration must be faked when its tables already exist or startup crashes
+    call_command('migrate', '--run-syncdb', '--fake-initial', verbosity=0)
 
     # Cards left in the trash past the limit are removed before the app starts
     from safepass.models import purge_expired_trash
