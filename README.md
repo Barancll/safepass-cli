@@ -9,6 +9,12 @@ safepass start
 
 `safepass start` tarayıcını giriş sayfasında kendisi açar; orada hesabını oluştur. SafePass ana şifreni yalnızca bu komutun açtığı pencerede ister, yer iminden açılan bir sayfa şifre istiyorsa o sayfa SafePass değildir. Python 3.10 veya üstü gerekir.
 
+> ℹ️ **2.x henüz PyPI'da değil.** `pip install safepass-cli` şu an 1.2.4 sürümünü kurar. Bu sayfada anlatılan sürümü denemek için GitHub'dan kur:
+>
+> ```bash
+> pip install git+https://github.com/Barancll/safepass-cli.git
+> ```
+
 > ⚠️ **Kurtarma anahtarını sakla.** Kayıtta bir kez gösterilir. Ana şifreni unutursan yalnızca bu anahtarla yeni şifre belirleyebilirsin; ikisini birden kaybedersen verilerine kimse ulaşamaz.
 
 ## Neler yapabilir?
@@ -42,6 +48,7 @@ Arayüz masaüstü tarayıcılar için tasarlandı; telefon ekranlarında menüy
 | `safepass start` | Arka planda başlatır ve giriş sayfasını açar (bu kuruluma özel portta) |
 | `safepass start --port 8080` | Başka bir portta başlatır |
 | `safepass start --foreground` | Bu terminalde çalıştırır, `Ctrl+C` ile durur |
+| `safepass start --no-browser` | Tarayıcıyı açmaz, giriş bağlantısını terminale yazar |
 | `safepass stop` | Çalışan sunucuyu durdurur |
 | `safepass update` | En son sürüme günceller |
 | `safepass rollback` | Geri dönülebilecek sürümleri listeler |
@@ -141,10 +148,13 @@ Kaynak koddan çalıştırmak için:
 git clone https://github.com/Barancll/safepass-cli.git
 cd safepass-cli
 python -m venv .venv
-pip install -r requirements.txt
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # macOS / Linux
 pip install -e .
 safepass start
 ```
+
+`pip install -e .` bağımlılıkları (`requirements.txt`) da kurar. Geliştirirken gerçek kasana dokunmamak için `SAFEPASS_DATA_DIR` ortam değişkeniyle ayrı bir veri klasörü verebilirsin.
 
 Django 5.2, SQLite ve saf JavaScript ile yazıldı.
 

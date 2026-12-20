@@ -37,7 +37,7 @@ ENV/
 *.sqlite3.bak*
 *.db
 .safepass/
-# Development data folder (SAFEPASS_DATA_DIR, see BASLATMA.md): vault, encryption key, backups
+# Development data folder (SAFEPASS_DATA_DIR): vault, encryption key, backups
 .safepass-dev/
 # Data-folder files, in case one ends up in the repo root
 secret.key
